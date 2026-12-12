@@ -1,293 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pomodoro Timer</title>
-  <style>
-    /* === 1. CSS: Style & Colors === */
-    :root {
-      --bg-color: #fff5f5;
-      --card-bg: #ffffff;
-      --accent-color: #d9534f;
-      --accent-hover: #c9302c;
-      --text-color: #333333;
-      --muted-text: #666666;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .card {
-      background-color: var(--card-bg);
-      width: 100%;
-      max-width: 420px;
-      border-radius: 20px;
-      padding: 32px 24px;
-      box-shadow: 0 10px 30px rgba(217, 83, 79, 0.12);
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 1.6rem;
-      color: var(--accent-color);
-      margin-bottom: 20px;
-    }
-
-    .mode-tabs {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-
-    .mode-btn {
-      flex: 1;
-      padding: 10px 12px;
-      border: 2px solid var(--accent-color);
-      background-color: transparent;
-      color: var(--accent-color);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .mode-btn.active {
-      background-color: var(--accent-color);
-      color: #ffffff;
-    }
-
-    .mode-btn:hover:not(.active) {
-      background-color: rgba(217, 83, 79, 0.08);
-    }
-
-    .timer-display {
-      font-size: 4.5rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--text-color);
-      margin: 8px 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .status-text {
-      font-size: 1rem;
-      color: var(--muted-text);
-      margin-bottom: 28px;
-      min-height: 1.5em;
-    }
-
-    .controls {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .ctrl-btn {
-      flex: 1;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
-
-    .ctrl-btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background-color: var(--accent-color);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background-color: #f1f1f1;
-      color: var(--text-color);
-    }
-
-    .btn-secondary:hover {
-      background-color: #e2e2e2;
-    }
-
-    .ctrl-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    @media (max-width: 400px) {
-      .timer-display {
-        font-size: 3.6rem;
-      }
-      .card {
-        padding: 24px 16px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>專注時光｜番茄鐘</title>
+<style>
+:root{color-scheme:dark;--bg:#101c25;--card:#192c35;--accent:#e9aa79;--text:#f6f1e9;--muted:#acc0bd}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 15%,#294c50,var(--bg) 60%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}.card{width:min(100%,500px);background:var(--card);border:1px solid #ffffff1c;border-radius:26px;padding:36px;text-align:center;box-shadow:0 24px 70px #0005}.eyebrow{color:var(--accent);letter-spacing:.2em;font-size:.75rem;font-weight:700}.identity{color:var(--muted);font-size:.85rem}h1{font-size:1.8rem;margin:14px 0 6px}.subtitle{color:var(--muted);margin:0 0 26px}.group{display:flex;gap:8px;margin:12px 0}button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid #ffffff24;background:#ffffff0d;color:var(--text);padding:12px 10px;flex:1;transition:.2s}button:hover{background:#ffffff1a}button.active{background:#edb88d;color:#17282c;border-color:#edb88d;font-weight:700}button:disabled{opacity:.4;cursor:not-allowed}.timer{font-size:clamp(4rem,17vw,6rem);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em;margin:20px 0 0}.status{color:var(--muted);min-height:1.5em;margin:0 0 24px}.primary{background:var(--accent);color:#17282c;font-weight:700;border:0}.counter{font-size:.88rem;color:var(--muted);margin:24px 0 0}.footer{font-size:.75rem;color:#809a98;margin-top:22px}a{color:inherit}@media(max-width:420px){.card{padding:26px 18px}.group{gap:6px}button{font-size:.88rem}}
+</style>
 </head>
 <body>
-  <!-- === 2. HTML: Structure & Buttons === -->
-  <main class="card">
-    <h1>Pomodoro Timer</h1>
-
-    <div class="mode-tabs">
-      <button id="focusBtn" class="mode-btn active" type="button">Focus (25 min)</button>
-      <button id="breakBtn" class="mode-btn" type="button">Short Break (5 min)</button>
-    </div>
-
-    <div id="timerDisplay" class="timer-display">25:00</div>
-    <p id="statusText" class="status-text">Time to focus!</p>
-
-    <div class="controls">
-      <button id="startBtn" class="ctrl-btn btn-primary" type="button">Start</button>
-      <button id="pauseBtn" class="ctrl-btn btn-secondary" type="button" disabled>Pause</button>
-      <button id="resetBtn" class="ctrl-btn btn-secondary" type="button">Reset</button>
-    </div>
-  </main>
-
-  <script>
-    // === 3. JS: Timer Settings & Logic ===
-    const FOCUS_MINUTES = 25;
-    const BREAK_MINUTES = 5;
-
-    let currentMode = "focus";
-    let remainingSeconds = FOCUS_MINUTES * 60;
-    let timerInterval = null;
-
-    const focusBtn = document.getElementById("focusBtn");
-    const breakBtn = document.getElementById("breakBtn");
-    const timerDisplay = document.getElementById("timerDisplay");
-    const statusText = document.getElementById("statusText");
-    const startBtn = document.getElementById("startBtn");
-    const pauseBtn = document.getElementById("pauseBtn");
-    const resetBtn = document.getElementById("resetBtn");
-
-    function formatTime(totalSeconds) {
-      const minutes = Math.floor(totalSeconds / 60);
-      const seconds = totalSeconds % 60;
-      return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-    }
-
-    function updateDisplay() {
-      const formatted = formatTime(remainingSeconds);
-      timerDisplay.textContent = formatted;
-      document.title = `${formatted} - Pomodoro Timer`;
-    }
-
-    function playBeep() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        [0, 0.25].forEach((delay) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(880, now + delay);
-          gain.gain.setValueAtTime(0.18, now + delay);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.2);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + delay);
-          osc.stop(now + delay + 0.2);
-        });
-      } catch (e) {
-        // Ignore audio errors if browser blocks autoplay
-      }
-    }
-
-    function stopTimer() {
-      if (timerInterval !== null) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      startBtn.disabled = false;
-      pauseBtn.disabled = true;
-    }
-
-    function switchMode(mode) {
-      stopTimer();
-      currentMode = mode;
-      if (mode === "focus") {
-        remainingSeconds = FOCUS_MINUTES * 60;
-        focusBtn.classList.add("active");
-        breakBtn.classList.remove("active");
-        statusText.textContent = "Time to focus!";
-      } else {
-        remainingSeconds = BREAK_MINUTES * 60;
-        breakBtn.classList.add("active");
-        focusBtn.classList.remove("active");
-        statusText.textContent = "Take a short break!";
-      }
-      updateDisplay();
-    }
-
-    function startTimer() {
-      if (timerInterval !== null) {
-        return; // Prevent duplicate intervals
-      }
-      if (remainingSeconds <= 0) {
-        remainingSeconds = (currentMode === "focus" ? FOCUS_MINUTES : BREAK_MINUTES) * 60;
-      }
-
-      startBtn.disabled = true;
-      pauseBtn.disabled = false;
-      statusText.textContent = currentMode === "focus" ? "Focusing..." : "Resting...";
-
-      timerInterval = setInterval(() => {
-        remainingSeconds -= 1;
-        updateDisplay();
-
-        if (remainingSeconds <= 0) {
-          stopTimer();
-          playBeep();
-          statusText.textContent =
-            currentMode === "focus"
-              ? "Focus session complete! Time for a break."
-              : "Break is over! Ready to focus?";
-        }
-      }, 1000);
-    }
-
-    function pauseTimer() {
-      stopTimer();
-      statusText.textContent = "Paused";
-    }
-
-    function resetTimer() {
-      switchMode(currentMode);
-    }
-
-    focusBtn.addEventListener("click", () => switchMode("focus"));
-    breakBtn.addEventListener("click", () => switchMode("break"));
-    startBtn.addEventListener("click", startTimer);
-    pauseBtn.addEventListener("click", pauseTimer);
-    resetBtn.addEventListener("click", resetTimer);
-
-    updateDisplay();
-  </script>
+<main class="card">
+  <div class="eyebrow">POMODORO · YOUR MOMENT</div>
+  <h1>專注時光</h1><p class="subtitle">把時間留給重要的事，慢慢來也沒關係。</p>
+  <p class="identity">李 · 234</p>
+  <div class="group" aria-label="選擇計時模式"><button id="classic" class="active" type="button">25 / 5 分鐘</button><button id="long" type="button">50 / 10 分鐘</button></div>
+  <div class="group" aria-label="選擇階段"><button id="focusBtn" class="active" type="button">專注</button><button id="breakBtn" type="button">休息</button></div>
+  <div id="timerDisplay" class="timer" role="timer">25:00</div><p id="statusText" class="status" aria-live="polite">準備好開始專注了嗎？</p>
+  <div class="group"><button id="startBtn" class="primary" type="button">開始</button><button id="pauseBtn" type="button" disabled>暫停</button><button id="resetBtn" type="button">重置</button></div>
+  <p class="counter">本次已完成 <strong id="count">0</strong> 次專注</p><p class="footer">一次專注，一次前進 · 改作自 <a href="https://github.com/hollowmanx-coder/pomodoro-demo">pomodoro-demo</a></p>
+</main>
+<script>
+// Adapted from hollowmanx-coder/pomodoro-demo (MIT License).
+let focusMinutes=25,breakMinutes=5,currentMode='focus',remainingSeconds=1500,timerInterval=null,endTime=0,completed=0;
+const $=id=>document.getElementById(id);
+const focusBtn=$('focusBtn'),breakBtn=$('breakBtn'),startBtn=$('startBtn'),pauseBtn=$('pauseBtn'),timerDisplay=$('timerDisplay'),statusText=$('statusText');
+function updateDisplay(){const m=Math.floor(remainingSeconds/60),s=remainingSeconds%60;const t=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');timerDisplay.textContent=t;document.title=t+'｜專注時光';}
+function playBeep(){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;const ctx=new AudioCtx(),now=ctx.currentTime;[0,.25].forEach(delay=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(880,now+delay);gain.gain.setValueAtTime(.18,now+delay);gain.gain.exponentialRampToValueAtTime(.001,now+delay+.2);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+delay);osc.stop(now+delay+.2)});}catch(e){}}
+function stopTimer(){if(timerInterval!==null){clearInterval(timerInterval);timerInterval=null}startBtn.disabled=false;pauseBtn.disabled=true;}
+function switchMode(mode){stopTimer();currentMode=mode;remainingSeconds=(mode==='focus'?focusMinutes:breakMinutes)*60;focusBtn.classList.toggle('active',mode==='focus');breakBtn.classList.toggle('active',mode==='break');statusText.textContent=mode==='focus'?'準備好開始專注了嗎？':'休息一下，補充能量。';updateDisplay();}
+function selectPlan(f,b){focusMinutes=f;breakMinutes=b;$('classic').classList.toggle('active',f===25);$('long').classList.toggle('active',f===50);switchMode(currentMode);}
+function startTimer(){if(timerInterval!==null)return;if(remainingSeconds<=0)remainingSeconds=(currentMode==='focus'?focusMinutes:breakMinutes)*60;endTime=Date.now()+remainingSeconds*1000;startBtn.disabled=true;pauseBtn.disabled=false;statusText.textContent=currentMode==='focus'?'專注中，你做得到。':'休息中，讓自己放鬆。';timerInterval=setInterval(()=>{remainingSeconds=Math.max(0,Math.ceil((endTime-Date.now())/1000));updateDisplay();if(remainingSeconds<=0){stopTimer();playBeep();if(currentMode==='focus'){$('count').textContent=++completed;statusText.textContent='專注完成！休息一下吧。';}else statusText.textContent='休息結束，準備好再出發了嗎？';}},250);}
+function pauseTimer(){remainingSeconds=Math.max(0,Math.ceil((endTime-Date.now())/1000));stopTimer();updateDisplay();statusText.textContent='已暫停，準備好時再繼續。';}
+$('classic').addEventListener('click',()=>selectPlan(25,5));$('long').addEventListener('click',()=>selectPlan(50,10));focusBtn.addEventListener('click',()=>switchMode('focus'));breakBtn.addEventListener('click',()=>switchMode('break'));startBtn.addEventListener('click',startTimer);pauseBtn.addEventListener('click',pauseTimer);$('resetBtn').addEventListener('click',()=>switchMode(currentMode));updateDisplay();
+</script>
 </body>
 </html>
